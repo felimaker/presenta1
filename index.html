@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starmedica — Flow Diario del Taller</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">FeliCoach · Starmedica</span>
+        <h1>Flow Diario del Taller</h1>
+      </div>
+
+      <div class="controls">
+        <div class="segmented" role="tablist" aria-label="Sección principal">
+          <button class="seg-btn active" id="nav-flow" role="tab" aria-selected="true">Flow Diario</button>
+          <button class="seg-btn" id="nav-workbook" role="tab" aria-selected="false">Workbook</button>
+        </div>
+
+        <div class="segmented" id="day-switcher" role="tablist" aria-label="Seleccionar día">
+          <button class="seg-btn active" data-day="1" role="tab" aria-selected="true">Día 1</button>
+          <button class="seg-btn" data-day="2" role="tab" aria-selected="false">Día 2</button>
+        </div>
+
+        <div class="segmented" id="view-switcher" role="group" aria-label="Modo de vista">
+          <button class="seg-btn active" id="view-standard" title="Vista completa">Estándar</button>
+          <button class="seg-btn" id="view-presenter" title="Vista paso a paso">Presentador</button>
+        </div>
+
+        <button class="btn btn-outline" id="rubric-btn" title="Rúbrica de evaluación para recomendar a participantes">
+          ★ Rúbrica
+        </button>
+
+        <button class="btn btn-outline" id="toggle-edit-mode" aria-pressed="false">
+          <span class="icon">✎</span> Editar
+        </button>
+
+        <button class="btn btn-primary" id="print-workbook-btn" style="display: none;">
+          ⎙ Imprimir / PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="subbar-inner">
+        <div class="day-meta" id="day-meta"></div>
+        <div class="subbar-actions">
+          <button class="btn btn-ghost btn-sm" id="copy-day-btn" title="Copiar guion del día">Copiar guion</button>
+          <button class="btn btn-ghost btn-sm" id="reset-all-btn" title="Restaurar textos originales">Restaurar</button>
+        </div>
+      </div>
+      <nav class="jump-nav" id="jump-nav" aria-label="Navegación rápida por bloques"></nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="rubric-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rubric-title">
+      <div class="modal-head">
+        <div>
+          <span class="brand-badge">Guía para el Orador</span>
+          <h2 id="rubric-title">Rúbrica de Evaluación (1–5)</h2>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="close-rubric-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc">Recomienda a los participantes evaluar estos 4 criterios (auto-puntaje vs. puntaje de compañeros) durante las rondas de exposición y feedback:</p>
+      <div class="rubric-table-wrap">
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Criterio Evaluado</th>
+              <th>Auto-puntaje (1–5)</th>
+              <th>Puntaje Compañeros (1–5)</th>
+              <th>Observación Clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Claridad del mensaje central</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-obs">[ Escribe observaciones... ]</td>
+            </tr>
+            <tr>
+              <td>Síntesis de datos (sin exceso de tecnicismo)</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-obs">[ Escribe observaciones... ]</td>
+            </tr>
+            <tr>
+              <td>Presencia escénica, voz y contacto visual</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-obs">[ Escribe observaciones... ]</td>
+            </tr>
+            <tr>
+              <td>Seguridad y firmeza ante preguntas</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-box">[ &nbsp; ]</td>
+              <td class="rubric-obs">[ Escribe observaciones... ]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="workbook.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
